@@ -1,0 +1,184 @@
+:root {
+  --ink: #1c1915;
+  --muted: #5e584f;
+  --line: #ddd6cb;
+  --paper: #f6f3ee;
+  --card: #fffdf9;
+  --accent: #8c3a2f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Hiragino Sans GB", "Songti SC", "PingFang SC", sans-serif;
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+}
+
+.site-header,
+main,
+footer {
+  width: min(920px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 0 8px;
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.hero {
+  padding: 72px 0 36px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Songti SC", "Hiragino Sans GB", serif;
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.lede {
+  max-width: 38em;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 28px;
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.text-link {
+  color: var(--accent);
+}
+
+section {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  margin: 0 0 18px;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline li {
+  padding: 0 0 22px;
+}
+
+.when {
+  margin: 0;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.card {
+  display: block;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.card p,
+.timeline p,
+article p,
+#contact p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+footer {
+  padding: 28px 0 48px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .site-header,
+  .hero-actions,
+  nav {
+    flex-wrap: wrap;
+  }
+
+  .two {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 40px;
+  }
+}
