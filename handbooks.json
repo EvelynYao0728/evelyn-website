@@ -1,0 +1,22 @@
+{
+  "handbooks": [
+    {
+      "id": "ai-handbook",
+      "tag": "AI",
+      "title": "AI handbook",
+      "titleZh": "AI 手册",
+      "lead": "My own study notes on AI. More entries will be added here.",
+      "leadZh": "我自己的 AI 学习笔记。之后会继续补充。",
+      "sections": []
+    },
+    {
+      "id": "risk-handbook",
+      "tag": "RISK",
+      "title": "Risk handbook",
+      "titleZh": "风险手册",
+      "lead": "My own study notes on risk. More entries will be added here.",
+      "leadZh": "我自己的风险学习笔记。之后会继续补充。",
+      "sections": []
+    }
+  ]
+}

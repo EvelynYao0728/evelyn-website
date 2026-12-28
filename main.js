@@ -54,14 +54,6 @@ const copy = {
     fellowRisk: "Risk Team: Built dashboards for the team.",
     fellowAi: "Central AI Team: Built and tested MCPs, and added new capabilities to the central platform.",
     fellowPod: "Inside Pod: Developed apps for fundamental research, and built dashboards and alert systems for investment analysts.",
-    p1Title: "Equity risk analytics",
-    p1Body: "A dashboard that brings portfolio risk metrics into one view, including factor contribution, idiosyncratic risk, and historical analysis.",
-    p2Title: "Price-anomaly monitor",
-    p2Body: "A watchlist scanner that flags unusual moves, attributes them, and can send a daily report.",
-    p3Title: "Automated factor mining",
-    p3Body: "A multi-agent loop for hypothesis, formula, code, and backtest on U.S. equity order-book data.",
-    p4Title: "Supply-chain event tracing",
-    p4Body: "An event-driven research tool that follows upstream shocks into company fundamentals.",
     frmName: "FRM Level I",
     frmIssuer: "Global Association of Risk Professionals (GARP)",
     cfaName: "CFA Level I",
@@ -131,14 +123,6 @@ const copy = {
     fellowRisk: "风险团队：为团队搭建风险看板。",
     fellowAi: "中央 AI 团队：搭建并测试 MCP，并为中央平台增加新能力。",
     fellowPod: "Inside Pod：为基本面研究开发应用，并为投资分析师搭建看板和预警系统。",
-    p1Title: "股票风险分析",
-    p1Body: "把组合风险指标放进同一视图，包括因子贡献、特质风险和历史分析。",
-    p2Title: "价格异动监控",
-    p2Body: "扫描关注池中的异常波动，做归因，并支持每日报告。",
-    p3Title: "自动化因子挖掘",
-    p3Body: "在美股订单簿数据上，用多智能体完成假设、公式、代码和回测。",
-    p4Title: "供应链事件追踪",
-    p4Body: "事件驱动的研究工具，追踪上游冲击如何传到公司基本面。",
     frmName: "FRM 一级",
     frmIssuer: "全球风险管理协会（GARP）",
     cfaName: "CFA 一级",
@@ -516,11 +500,12 @@ function renderHomeProjects() {
     .map((project) => {
       const title = lang === "zh" ? project.titleZh || project.title : project.title;
       const body = lang === "zh" ? project.bodyZh || project.body : project.body;
-      return `<article class="panel card">
+      const href = project.href || "projects.html";
+      return `<a class="panel card project-card" href="${escapeHtml(href)}">
         <p class="tag">${escapeHtml(project.tag || "")}</p>
         <h3>${escapeHtml(title)}</h3>
         <p>${escapeHtml(body)}</p>
-      </article>`;
+      </a>`;
     })
     .join("");
 }

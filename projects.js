@@ -8,11 +8,11 @@ const copy = {
     navCertification: "Certification",
     navReading: "Reading",
     navContact: "Contact me",
-    projectsLead: "Search and filter public projects.",
+    projectsLead: "Search and filter personal study handbooks.",
     searchLabel: "Search",
     searchPlaceholder: "Title, summary, or category",
     allCategories: "All",
-    emptyResults: "No projects match this search.",
+    emptyResults: "No handbooks match this search.",
     footerNote: "Public notes only. No private files on this site.",
     themeLight: "Light",
     themeDark: "Dark",
@@ -28,11 +28,11 @@ const copy = {
     navCertification: "证书",
     navReading: "阅读",
     navContact: "联系我",
-    projectsLead: "可以搜索和按分类查找公开项目。",
+    projectsLead: "可以搜索和按分类查找学习手册。",
     searchLabel: "搜索",
     searchPlaceholder: "标题、简介或分类",
     allCategories: "全部",
-    emptyResults: "没有符合条件的项目。",
+    emptyResults: "没有符合条件的手册。",
     footerNote: "这里只放可以公开的内容。",
     themeLight: "浅色",
     themeDark: "深色",
@@ -45,10 +45,8 @@ const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 const CATEGORIES = [
+  { id: "ai", zh: "AI", en: "AI" },
   { id: "risk", zh: "风险", en: "Risk" },
-  { id: "monitor", zh: "监控", en: "Monitor" },
-  { id: "factors", zh: "因子", en: "Factors" },
-  { id: "events", zh: "事件", en: "Events" },
 ];
 
 let projectsData = null;
@@ -165,11 +163,12 @@ function renderList() {
   }
   libraryNode.innerHTML = projects
     .map((project) => {
-      return `<article class="panel card">
+      const href = project.href || "projects.html";
+      return `<a class="panel card project-card" href="${escapeHtml(href)}">
         <p class="tag">${escapeHtml(project.tag || projectCategory(project, lang))}</p>
         <h3>${escapeHtml(projectTitle(project, lang))}</h3>
         <p>${escapeHtml(projectBody(project, lang))}</p>
-      </article>`;
+      </a>`;
     })
     .join("");
 }

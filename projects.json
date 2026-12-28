@@ -1,40 +1,24 @@
 {
   "projects": [
     {
-      "id": "equity-risk-analytics",
+      "id": "ai-handbook",
+      "tag": "AI",
+      "category": "ai",
+      "title": "AI handbook",
+      "titleZh": "AI 手册",
+      "body": "My own study notes on AI.",
+      "bodyZh": "我自己的 AI 学习笔记。",
+      "href": "handbook.html?id=ai-handbook"
+    },
+    {
+      "id": "risk-handbook",
       "tag": "RISK",
       "category": "risk",
-      "title": "Equity risk analytics",
-      "titleZh": "股票风险分析",
-      "body": "A dashboard that brings portfolio risk metrics into one view, including factor contribution, idiosyncratic risk, and historical analysis.",
-      "bodyZh": "把组合风险指标放进同一视图，包括因子贡献、特质风险和历史分析。"
-    },
-    {
-      "id": "price-anomaly-monitor",
-      "tag": "MONITOR",
-      "category": "monitor",
-      "title": "Price-anomaly monitor",
-      "titleZh": "价格异动监控",
-      "body": "A watchlist scanner that flags unusual moves, attributes them, and can send a daily report.",
-      "bodyZh": "扫描关注池中的异常波动，做归因，并支持每日报告。"
-    },
-    {
-      "id": "automated-factor-mining",
-      "tag": "FACTORS",
-      "category": "factors",
-      "title": "Automated factor mining",
-      "titleZh": "自动化因子挖掘",
-      "body": "A multi-agent loop for hypothesis, formula, code, and backtest on U.S. equity order-book data.",
-      "bodyZh": "在美股订单簿数据上，用多智能体完成假设、公式、代码和回测。"
-    },
-    {
-      "id": "supply-chain-event-tracing",
-      "tag": "EVENTS",
-      "category": "events",
-      "title": "Supply-chain event tracing",
-      "titleZh": "供应链事件追踪",
-      "body": "An event-driven research tool that follows upstream shocks into company fundamentals.",
-      "bodyZh": "事件驱动的研究工具，追踪上游冲击如何传到公司基本面。"
+      "title": "Risk handbook",
+      "titleZh": "风险手册",
+      "body": "My own study notes on risk.",
+      "bodyZh": "我自己的风险学习笔记。",
+      "href": "handbook.html?id=risk-handbook"
     }
   ]
 }
