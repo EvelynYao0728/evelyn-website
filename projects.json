@@ -3,7 +3,7 @@
     {
       "id": "ai-handbook",
       "tag": "AI",
-      "category": "ai",
+      "category": "handbook",
       "title": "AI handbook",
       "titleZh": "AI 手册",
       "body": "My own study notes on AI.",
@@ -13,7 +13,7 @@
     {
       "id": "risk-handbook",
       "tag": "RISK",
-      "category": "risk",
+      "category": "handbook",
       "title": "Risk handbook",
       "titleZh": "风险手册",
       "body": "My own study notes on risk.",

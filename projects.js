@@ -47,8 +47,7 @@ const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 const CATEGORIES = [
-  { id: "ai", zh: "AI", en: "AI" },
-  { id: "risk", zh: "风险", en: "Risk" },
+  { id: "handbook", zh: "手册", en: "Handbook" },
 ];
 
 let projectsData = null;
@@ -264,7 +263,7 @@ applyTheme(currentTheme());
 startField();
 startCursor();
 
-fetch("projects.json?v=20261228h")
+fetch("projects.json?v=20261228i")
   .then((response) => response.json())
   .then((data) => {
     projectsData = data;
