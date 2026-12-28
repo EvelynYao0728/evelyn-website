@@ -1,0 +1,27 @@
+{
+  "asOf": "2026-12-28",
+  "overall": {
+    "totalReadTimeSec": 1505338,
+    "readDays": 537,
+    "booksRead": 308,
+    "booksFinished": 97,
+    "noteCount": 1489,
+    "preferCategory": "历史",
+    "preferCategoryEn": "History",
+    "preferTime": "夜晚",
+    "preferTimeEn": "Night",
+    "textReadRate": 83
+  },
+  "year": {
+    "totalReadTimeSec": 315764,
+    "readDays": 89,
+    "booksRead": 31,
+    "booksFinished": 9
+  },
+  "month": {
+    "totalReadTimeSec": 20963,
+    "readDays": 10,
+    "booksRead": 5,
+    "booksFinished": 1
+  }
+}

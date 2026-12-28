@@ -52,7 +52,7 @@ h2,
 h3,
 .brand-name,
 .hero-line {
-  font-family: "Instrument Serif", "Noto Serif SC", serif;
+  font-family: "Times New Roman", Times, "Noto Serif SC", serif;
   font-weight: 400;
 }
 
@@ -61,7 +61,7 @@ html[data-lang="zh"] h2,
 html[data-lang="zh"] h3,
 html[data-lang="zh"] .brand-name,
 html[data-lang="zh"] .hero-line {
-  font-family: "Noto Serif SC", "Instrument Serif", serif;
+  font-family: "Noto Serif SC", "Times New Roman", Times, serif;
   font-weight: 600;
 }
 
@@ -235,7 +235,7 @@ nav span,
 .kicker,
 .tag,
 .when,
-.hud,
+.profile-card,
 .chip {
   font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
 }
@@ -271,9 +271,9 @@ nav em {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) 220px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 360px);
   gap: 32px;
-  align-items: end;
+  align-items: start;
   min-height: calc(100vh - 88px);
   padding: 48px 0 72px;
 }
@@ -300,9 +300,9 @@ nav em {
 
 h1 {
   margin: 0;
-  font-size: clamp(48px, 8vw, 92px);
-  line-height: 0.92;
-  letter-spacing: -0.03em;
+  font-size: clamp(44px, 7vw, 80px);
+  line-height: 1.05;
+  letter-spacing: 0;
 }
 
 .hero-name,
@@ -321,6 +321,7 @@ h1 {
 
 .lede {
   max-width: 38em;
+  margin: 0 0 14px;
   color: var(--muted);
   font-size: 18px;
 }
@@ -350,22 +351,354 @@ html[data-theme="light"] .button {
   color: var(--accent);
 }
 
-.hud {
+.reading-panel {
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.reading-kicker {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  padding: 10px;
+  border: 1px solid var(--line);
+}
+
+.stat b {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.book-carousel {
+  margin-top: 18px;
+}
+
+.book-shelf {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-x;
+}
+
+.book-shelf::-webkit-scrollbar {
+  display: none;
+}
+
+.book-shelf.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
+.book-card {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  min-width: 100%;
+}
+
+.book-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.book-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line);
+  cursor: pointer;
+}
+
+.book-dots button.is-active {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.book-card img {
+  width: 84px;
+  height: 114px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: #0b1220;
+}
+
+.book-card h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.book-card p,
+.note-block p,
+.note-item {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.note-block {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.note-block h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.notes-link,
+.reading-more a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.reading-more {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.reading-more a {
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.reading-page,
+.projects-page {
+  padding: 36px 0 48px;
+}
+
+#project-library .reading-lead {
+  grid-column: 1 / -1;
+}
+
+.library-toolbar {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.search-box {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+.category-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-row button {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.category-row button.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.reader-back {
+  display: inline-block;
+  margin-bottom: 16px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.reader-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 16px;
+}
+
+.reader-book,
+.reader-notes {
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.reader-book img {
+  width: 120px;
+  height: 164px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+
+.reader-book h3,
+.reader-notes h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.reader-book p,
+.reader-notes p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.book-more {
+  display: grid;
+  align-content: center;
+  min-height: 114px;
+  padding: 8px 4px;
+}
+
+.book-more h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.book-more p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.reading-lead {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.library {
+  display: grid;
+  gap: 16px;
+}
+
+.library-card {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 16px;
   padding: 18px;
   border: 1px solid var(--line);
   background: var(--panel);
   box-shadow: var(--shadow);
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0.08em;
 }
 
-.hud p {
+.library-card img {
+  width: 84px;
+  height: 114px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: #0b1220;
+}
+
+.library-card h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.library-card p {
   margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.hud p:last-child {
-  margin: 0;
+.library-notes {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.profile-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.profile-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 0 16px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: "Times New Roman", Times, "Noto Serif SC", serif;
+  font-size: 32px;
+}
+
+.profile-name {
+  margin: 0 0 8px;
+  font-family: "Times New Roman", Times, "Noto Serif SC", serif;
+  font-size: 24px;
+}
+
+.profile-card p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.profile-links a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
 }
 
 section {
@@ -413,6 +746,48 @@ h3 {
 .contact-panel p {
   margin: 0 0 10px;
   color: var(--muted);
+}
+
+.edu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.edu-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 12px;
+  align-items: start;
+}
+
+.edu-list p {
+  margin: 0;
+}
+
+.edu-school {
+  color: var(--ink);
+}
+
+.edu-detail,
+.edu-place {
+  margin-top: 4px;
+}
+
+.edu-meta {
+  text-align: right;
+}
+
+.edu-years,
+.edu-place {
+  white-space: nowrap;
+}
+
+.edu-years {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .chips {
@@ -473,6 +848,68 @@ h3 {
   color: var(--accent);
 }
 
+.cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.cert-list li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 18px 20px;
+}
+
+.cert-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.cert-mark {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.cert-copy p {
+  margin: 0;
+}
+
+.cert-name {
+  color: var(--ink);
+  font-family: "Times New Roman", Times, "Noto Serif SC", serif;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+html[data-lang="zh"] .cert-name {
+  font-family: "Noto Serif SC", "Times New Roman", Times, serif;
+  font-weight: 600;
+}
+
+.cert-issuer,
+.cert-status {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.cert-issuer {
+  margin-top: 4px;
+}
+
+.cert-status {
+  margin-top: 2px;
+  color: var(--accent-2);
+}
+
 .card {
   transition: transform 180ms ease, border-color 180ms ease;
 }
@@ -531,8 +968,13 @@ footer {
   }
 
   .hero,
-  .two {
+  .two,
+  .reader-split {
     grid-template-columns: 1fr;
+  }
+
+  .edu-list li {
+    grid-template-columns: minmax(0, 1fr) max-content;
   }
 
   .hero {
@@ -543,8 +985,9 @@ footer {
   nav {
     order: 3;
     width: 100%;
-    justify-content: space-between;
-    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px 14px;
   }
 
   nav a {

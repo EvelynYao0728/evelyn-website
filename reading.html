@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reading · Yanzi (Evelyn) Yao</title>
+    <meta name="description" content="Public reading list, progress, and notes." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261228f" />
+    <script>
+      (function () {
+        var theme = localStorage.getItem("theme");
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        var lang = localStorage.getItem("lang") === "zh" ? "zh" : "en";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content" data-i18n="skip">Skip to content</a>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="grid-layer" aria-hidden="true"></div>
+    <div class="scan" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">YY</span>
+        <span class="brand-name" data-i18n="brand">Yanzi (Evelyn) Yao</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="index.html#about"><span>01</span> <em data-i18n="navAbout">About</em></a>
+        <a href="index.html#experience"><span>02</span> <em data-i18n="navExperience">Experience</em></a>
+        <a href="index.html#projects"><span>03</span> <em data-i18n="navProjects">Projects</em></a>
+        <a href="index.html#certification"><span>04</span> <em data-i18n="navCertification">Certification</em></a>
+        <a href="index.html#reading"><span>05</span> <em data-i18n="navReading">Reading</em></a>
+        <a href="index.html#contact"><span>06</span> <em data-i18n="navContact">Contact me</em></a>
+      </nav>
+      <div class="controls">
+        <button class="chip" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
+        <button class="chip" id="theme-toggle" type="button" aria-label="Switch color theme">Light</button>
+      </div>
+    </header>
+
+    <main id="content" class="reading-page">
+      <header class="section-head">
+        <p class="index">05</p>
+        <h2 data-i18n="navReading">Reading</h2>
+      </header>
+      <p class="reading-lead" data-i18n="readingLead">Search and filter public books. Open a note to read it beside the book.</p>
+
+      <div class="library-toolbar">
+        <label class="search-box">
+          <span data-i18n="searchLabel">Search</span>
+          <input id="book-search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Title, author, or category" />
+        </label>
+        <div class="category-row" id="category-row"></div>
+      </div>
+
+      <div class="library" id="library"></div>
+
+      <div class="reader-layout" id="reader-layout" hidden>
+        <button class="text-link reader-back" id="reader-back" type="button" data-i18n="backToList">Back to list</button>
+        <div class="reader-split">
+          <article class="reader-book" id="reader-book"></article>
+          <article class="reader-notes" id="reader-notes"></article>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Yanzi (Evelyn) Yao · 姚彦孜</p>
+      <p data-i18n="footerNote">Public notes only. No private files on this site.</p>
+    </footer>
+    <script src="reading.js"></script>
+  </body>
+</html>

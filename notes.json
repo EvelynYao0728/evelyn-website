@@ -1,0 +1,54 @@
+{
+  "source": "notion",
+  "updated": "2026-12-28",
+  "books": [
+    {
+      "title": "主动投资组合管理",
+      "titleEn": "Active Portfolio Management",
+      "fullTitle": "主动投资组合管理：创造高收益并控制风险的量化投资方法",
+      "author": "格林诺德、卡恩",
+      "authorEn": "Richard C. Grinold and Ronald N. Kahn",
+      "wereadId": "3300192813",
+      "cover": "covers/active-portfolio-management.jpg",
+      "category": "金融与投资",
+      "categoryEn": "Finance & Investing",
+      "status": "reading",
+      "progress": 5,
+      "readingTimeSec": 6496,
+      "public": true,
+      "notes": ["这里是测试", "看看行不行"]
+    },
+    {
+      "title": "投资者的未来",
+      "titleEn": "The Future for Investors",
+      "fullTitle": "投资者的未来（珍藏版）",
+      "author": "杰里米·J. 西格尔",
+      "authorEn": "Jeremy J. Siegel",
+      "wereadId": "37729605",
+      "cover": "covers/investors-future.jpg",
+      "category": "金融与投资",
+      "categoryEn": "Finance & Investing",
+      "status": "reading",
+      "progress": 0,
+      "readingTimeSec": 32,
+      "public": true,
+      "notes": []
+    },
+    {
+      "title": "置身事内",
+      "titleEn": "Inside the System",
+      "fullTitle": "置身事内：中国政府与经济发展",
+      "author": "兰小欢",
+      "authorEn": "Lan Xiaohuan",
+      "wereadId": "40055543",
+      "cover": "covers/inside-the-system.jpg",
+      "category": "政治",
+      "categoryEn": "Politics",
+      "status": "reading",
+      "progress": 0,
+      "readingTimeSec": 0,
+      "public": true,
+      "notes": []
+    }
+  ]
+}
