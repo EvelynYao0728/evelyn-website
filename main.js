@@ -32,6 +32,7 @@ const copy = {
     bookSlide: "Show book",
     readingLead: "The three most recent public books. Open More for the full list.",
     moreButton: "More",
+    openHandbook: "Open handbook",
     notesLink: "Reading notes",
     eduTitle: "Education",
     eduSaifSchool: "Shanghai Advanced Institute of Finance, Shanghai Jiao Tong University",
@@ -101,6 +102,7 @@ const copy = {
     bookSlide: "查看这本书",
     readingLead: "这里显示最近的三本公开书。点 More 可以查看全部。",
     moreButton: "More",
+    openHandbook: "打开手册",
     notesLink: "读书笔记",
     eduTitle: "教育",
     eduSaifSchool: "上海交通大学上海高级金融学院",
@@ -500,11 +502,12 @@ function renderHomeProjects() {
     .map((project) => {
       const title = lang === "zh" ? project.titleZh || project.title : project.title;
       const body = lang === "zh" ? project.bodyZh || project.body : project.body;
-      const href = project.href || "projects.html";
+      const href = project.href || (project.id ? `handbook.html?id=${encodeURIComponent(project.id)}` : "projects.html");
       return `<a class="panel card project-card" href="${escapeHtml(href)}">
         <p class="tag">${escapeHtml(project.tag || "")}</p>
         <h3>${escapeHtml(title)}</h3>
         <p>${escapeHtml(body)}</p>
+        <p class="project-open">${escapeHtml(copy[lang].openHandbook)}</p>
       </a>`;
     })
     .join("");
@@ -512,7 +515,7 @@ function renderHomeProjects() {
 
 async function loadProjects() {
   try {
-    const response = await fetch("projects.json");
+    const response = await fetch("projects.json?v=20261228h");
     projectsData = await response.json();
     renderHomeProjects();
   } catch (error) {
@@ -523,8 +526,8 @@ async function loadProjects() {
 async function loadReading() {
   try {
     const [readingResponse, notesResponse] = await Promise.all([
-      fetch("reading.json"),
-      fetch("notes.json"),
+      fetch("reading.json?v=20261228h"),
+      fetch("notes.json?v=20261228h"),
     ]);
     readingData = await readingResponse.json();
     notesData = await notesResponse.json();

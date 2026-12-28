@@ -13,6 +13,7 @@ const copy = {
     searchPlaceholder: "Title, summary, or category",
     allCategories: "All",
     emptyResults: "No handbooks match this search.",
+    openHandbook: "Open handbook",
     footerNote: "Public notes only. No private files on this site.",
     themeLight: "Light",
     themeDark: "Dark",
@@ -33,6 +34,7 @@ const copy = {
     searchPlaceholder: "标题、简介或分类",
     allCategories: "全部",
     emptyResults: "没有符合条件的手册。",
+    openHandbook: "打开手册",
     footerNote: "这里只放可以公开的内容。",
     themeLight: "浅色",
     themeDark: "深色",
@@ -163,11 +165,12 @@ function renderList() {
   }
   libraryNode.innerHTML = projects
     .map((project) => {
-      const href = project.href || "projects.html";
+      const href = project.href || (project.id ? `handbook.html?id=${encodeURIComponent(project.id)}` : "projects.html");
       return `<a class="panel card project-card" href="${escapeHtml(href)}">
         <p class="tag">${escapeHtml(project.tag || projectCategory(project, lang))}</p>
         <h3>${escapeHtml(projectTitle(project, lang))}</h3>
         <p>${escapeHtml(projectBody(project, lang))}</p>
+        <p class="project-open">${escapeHtml(dict.openHandbook)}</p>
       </a>`;
     })
     .join("");
@@ -261,7 +264,7 @@ applyTheme(currentTheme());
 startField();
 startCursor();
 
-fetch("projects.json")
+fetch("projects.json?v=20261228h")
   .then((response) => response.json())
   .then((data) => {
     projectsData = data;

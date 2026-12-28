@@ -213,7 +213,7 @@ applyTheme(currentTheme());
 startField();
 startCursor();
 
-fetch("handbooks.json")
+fetch("handbooks.json?v=20261228h")
   .then((response) => response.json())
   .then((data) => {
     handbookData = data;

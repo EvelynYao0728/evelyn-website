@@ -521,6 +521,13 @@ html[data-theme="light"] .button {
   display: block;
   color: inherit;
   text-decoration: none;
+  cursor: pointer;
+}
+
+.project-open {
+  margin: 14px 0 0;
+  color: var(--accent);
+  font-size: 14px;
 }
 
 #project-library .reading-lead {
