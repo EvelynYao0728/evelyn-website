@@ -29,6 +29,7 @@ const copy = {
     notesEmpty: "No public notes for this book yet.",
     notesSource: "Notes are written in Notion. This page shows the last synced copy.",
     statusReading: "Reading",
+    statusFinished: "Finished",
     bookSlide: "Show book",
     readingLead: "The three most recent public books. Open More for the full list.",
     moreButton: "More",
@@ -99,6 +100,7 @@ const copy = {
     notesEmpty: "这本书还没有公开笔记。",
     notesSource: "笔记写在 Notion 里。这里显示的是最近一次同步过来的内容。",
     statusReading: "在读",
+    statusFinished: "读完",
     bookSlide: "查看这本书",
     readingLead: "这里显示最近的三本公开书。点 More 可以查看全部。",
     moreButton: "More",
@@ -442,7 +444,7 @@ function renderReading() {
         <div>
           <h3>${escapeHtml(title)}</h3>
           <p>${escapeHtml(author)}</p>
-          <p>${dict.statusReading} · ${dict.bookProgress} ${book.progress || 0}%</p>
+          <p>${book.status === "finished" ? dict.statusFinished : dict.statusReading} · ${dict.bookProgress} ${book.progress || 0}%</p>
           <p>${dict.bookTime} ${formatDuration(book.readingTimeSec, lang)}</p>
         </div>
       </article>`;
@@ -484,7 +486,7 @@ function renderHomeReadingList() {
           <h3>${escapeHtml(title)}</h3>
           <p>${escapeHtml(author)}</p>
           <p>${escapeHtml(lang === "zh" ? book.category || "" : book.categoryEn || book.category || "")}</p>
-          <p>${dict.statusReading} · ${dict.bookProgress} ${book.progress || 0}%</p>
+          <p>${book.status === "finished" ? dict.statusFinished : dict.statusReading} · ${dict.bookProgress} ${book.progress || 0}%</p>
           <p>${dict.bookTime} ${formatDuration(book.readingTimeSec, lang)}</p>
           <a class="notes-link" href="${notesHref(book)}">${dict.notesLink}</a>
         </div>
@@ -526,8 +528,8 @@ async function loadProjects() {
 async function loadReading() {
   try {
     const [readingResponse, notesResponse] = await Promise.all([
-      fetch("reading.json?v=20261228h"),
-      fetch("notes.json?v=20261228h"),
+      fetch("reading.json?v=20261229a"),
+      fetch("notes.json?v=20261229a"),
     ]);
     readingData = await readingResponse.json();
     notesData = await notesResponse.json();

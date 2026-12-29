@@ -1,7 +1,23 @@
 {
   "source": "notion",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "books": [
+    {
+      "title": "美国陷阱",
+      "titleEn": "The American Trap",
+      "fullTitle": "美国陷阱",
+      "author": "弗雷德里克·皮耶鲁齐、马修·阿伦",
+      "authorEn": "Frédéric Pierucci and Matthieu Aron",
+      "wereadId": "25306682",
+      "cover": "covers/american-trap.jpg",
+      "category": "金融与投资",
+      "categoryEn": "Finance & Investing",
+      "status": "finished",
+      "progress": 99,
+      "readingTimeSec": 11987,
+      "public": true,
+      "notes": []
+    },
     {
       "title": "主动投资组合管理",
       "titleEn": "Active Portfolio Management",
@@ -14,9 +30,9 @@
       "categoryEn": "Finance & Investing",
       "status": "reading",
       "progress": 5,
-      "readingTimeSec": 6496,
+      "readingTimeSec": 6497,
       "public": true,
-      "notes": ["这里是测试", "看看行不行"]
+      "notes": []
     },
     {
       "title": "投资者的未来",

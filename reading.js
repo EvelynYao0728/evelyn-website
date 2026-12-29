@@ -17,6 +17,7 @@ const copy = {
     bookProgress: "Progress",
     bookTime: "Time on this book",
     statusReading: "Reading",
+    statusFinished: "Finished",
     backToList: "Back to list",
     emptyResults: "No books match this search.",
     footerNote: "Public notes only. No private files on this site.",
@@ -43,6 +44,7 @@ const copy = {
     bookProgress: "进度",
     bookTime: "本书阅读",
     statusReading: "在读",
+    statusFinished: "读完",
     backToList: "返回书单",
     emptyResults: "没有符合条件的书。",
     footerNote: "这里只放可以公开的内容。",
@@ -191,7 +193,7 @@ function renderList() {
           <h3>${escapeHtml(title)}</h3>
           <p>${escapeHtml(bookAuthor(book, lang))}</p>
           <p>${escapeHtml(bookCategory(book, lang) || "")}</p>
-          <p>${dict.statusReading} · ${dict.bookProgress} ${book.progress || 0}%</p>
+          <p>${book.status === "finished" ? dict.statusFinished : dict.statusReading} · ${dict.bookProgress} ${book.progress || 0}%</p>
           <p>${dict.bookTime} ${formatDuration(book.readingTimeSec, lang)}</p>
           <a class="notes-link" href="reading.html?book=${encodeURIComponent(book.wereadId)}">${dict.notesLink}</a>
         </div>
@@ -217,7 +219,7 @@ function renderReader(book) {
     <p>${escapeHtml(book.fullTitle || title)}</p>
     <p>${escapeHtml(bookAuthor(book, lang))}</p>
     <p>${escapeHtml(bookCategory(book, lang) || "")}</p>
-    <p>${dict.statusReading} · ${dict.bookProgress} ${book.progress || 0}%</p>
+    <p>${book.status === "finished" ? dict.statusFinished : dict.statusReading} · ${dict.bookProgress} ${book.progress || 0}%</p>
     <p>${dict.bookTime} ${formatDuration(book.readingTimeSec, lang)}</p>
   `;
   document.getElementById("reader-notes").innerHTML = `
@@ -347,7 +349,7 @@ applyTheme(currentTheme());
 startField();
 startCursor();
 
-fetch("books.json?v=20261228h")
+fetch("books.json?v=20261229a")
   .then((response) => response.json())
   .then((data) => {
     booksData = data;
