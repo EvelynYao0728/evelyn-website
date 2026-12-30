@@ -1,7 +1,7 @@
 {
   "asOf": "2026-12-30",
   "overall": {
-    "totalReadTimeSec": 1518977,
+    "totalReadTimeSec": 1519336,
     "readDays": 540,
     "booksRead": 309,
     "booksFinished": 97,
@@ -13,13 +13,13 @@
     "textReadRate": 83
   },
   "year": {
-    "totalReadTimeSec": 329403,
+    "totalReadTimeSec": 329762,
     "readDays": 92,
     "booksRead": 32,
     "booksFinished": 9
   },
   "month": {
-    "totalReadTimeSec": 34602,
+    "totalReadTimeSec": 34961,
     "readDays": 13,
     "booksRead": 6,
     "booksFinished": 1
