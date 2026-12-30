@@ -528,8 +528,8 @@ async function loadProjects() {
 async function loadReading() {
   try {
     const [readingResponse, notesResponse] = await Promise.all([
-      fetch("reading.json?v=20261229a"),
-      fetch("notes.json?v=20261229a"),
+      fetch("reading.json?v=202612301158"),
+      fetch("notes.json?v=202612301158"),
     ]);
     readingData = await readingResponse.json();
     notesData = await notesResponse.json();
