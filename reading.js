@@ -349,7 +349,7 @@ applyTheme(currentTheme());
 startField();
 startCursor();
 
-fetch("books.json?v=202612301319")
+fetch("books.json?v=202612301606")
   .then((response) => response.json())
   .then((data) => {
     booksData = data;
