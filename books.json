@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2027-01-01",
   "books": [
     {
       "wereadId": "40055543",
@@ -12,8 +12,8 @@
       "category": "政治",
       "categoryEn": "Politics",
       "status": "reading",
-      "progress": 46,
-      "readingTimeSec": 9570,
+      "progress": 52,
+      "readingTimeSec": 10287,
       "public": true,
       "notes": [
         "第一章：权力和资源在政府体系中的分布规则",
